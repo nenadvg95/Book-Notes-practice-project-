@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h2><a href="/">Main Page</a></h2>
+    <% if(locals.bookToUpdate){ %>
+    <div class="display">
+      <div class="singleBook">
+        <form action="/toUpdate/update" method="post">
+          <h1><%= bookToUpdate.title %></h1>
+          <p><%=bookToUpdate.author %></p>
+          <img
+            src="https://covers.openlibrary.org/b/id/<%= bookToUpdate.coverurl%>-M.jpg"
+            alt=""
+            srcset=""
+          />
+          <label for="description">Description: </label>
+          <textarea name="description" id="description" required>
+<%= bookToUpdate.description %></textarea
+          >
+          
+          <div>
+            <label for="rating">1-10: </label>
+            <div>
+            <% for(let i = 1;i<=10;i++){ %>
+            <label for="rating">
+              <input
+                type="radio"
+                name="rating"
+                id="rating"
+                value="<%=i %>"
+                reqired
+              />
+              <%= i %>
+            </label>
+            <% } %>
+            </div>
+          </div>
+
+          <input type="hidden" name="id" value="<%= bookToUpdate.id %>" />
+          <input type="hidden" name="title" value="<%= bookToUpdate.title %>" />
+          <input
+            type="hidden"
+            name="coverurl"
+            value="<%= bookToUpdate.coverurl %>"
+          />
+          <input
+            type="hidden"
+            name="author"
+            value="<%= bookToUpdate.author %>"
+          />
+          <button type="submit">Update</button>
+        </form>
+        <form action="/delete" method="post">
+          <input type="hidden" name="id" value="<%=bookToUpdate.id %>" />
+          <input type="hidden" name="title" value="<%=bookToUpdate.title %>" />
+          <button>Delete</button>
+        </form>
+      </div>
+    </div>
+    <%}else{ %>
+          
+      <div class="display">
+    <form action="/chooseBook/save" method="post">
+      <div class="singleBook">
+        <h1><%= book.title %></h1>
+        <p><%=book.author %></p>
+        <img
+          src="https://covers.openlibrary.org/b/id/<%= book.coverurl%>-M.jpg"
+          alt=""
+          srcset=""
+        />
+        <label for="description">Description: </label>
+        <textarea name="description" id="description" required></textarea>
+        <div>
+          <label for="rating">1-10: </label>
+          <input type="hidden" name="title" value="<%= book.title %>" />
+          <input type="hidden" name="coverurl" value="<%= book.coverurl %>" />
+          <input type="hidden" name="author" value="<%= book.author %>" />
+             <div>
+          <% for(let i = 1;i<=10;i++){ %>
+         
+              <label for="rating">
+                <input
+                  type="radio"
+                  name="rating"
+                  id="rating"
+                  value="<%= i %>"
+                  reqired
+                />
+                <%= i %>
+              </label>
+          <% } %>
+            </div>
+        </div>
+    
+
+      <button type="submit">Save</button>
+      </div>
+      </div>
+      <% } %>
+    </form>
+  </body>
+</html>
